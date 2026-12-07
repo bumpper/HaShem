@@ -185,6 +185,111 @@ html.theme-inverted .chosen-container .chosen-results li.highlighted {
 html.theme-inverted .emoji-no-invert {
 	filter: invert(1);
 }
+
+/* Mobile: fit the fixed control bar to the screen and enlarge tap targets */
+@media (max-width: 600px), (pointer: coarse) {
+	#topControls {
+		top: 0 !important;
+		left: 0 !important;
+		right: 0 !important;
+		transform: none !important;
+		width: auto !important;
+		display: grid !important;
+		grid-template-columns: repeat(8, minmax(0, 56px));
+		justify-content: center;
+		gap: 4px !important;
+		padding: 8px;
+		box-sizing: border-box;
+	}
+	#controlBar {
+		display: contents !important;
+	}
+	#topControls .chosen-container {
+		grid-row: 1;
+		grid-column: 1 / -1;
+		width: auto !important;
+		min-width: 0;
+		margin: 0 0 4px;
+	}
+	#topControls img {
+		grid-row: 2;
+		width: 100% !important;
+		height: 48px !important;
+		margin: 0 !important;
+		padding: 6px;
+		box-sizing: border-box;
+		object-fit: contain;
+		background: rgba(255, 255, 255, 0.1);
+		border-radius: 8px;
+		z-index: 10 !important;
+	}
+	#namedisplay2 {
+		max-width: calc(100vw - 24px) !important;
+		box-sizing: border-box;
+	}
+	#topControls .chosen-container-single .chosen-single {
+		height: 48px;
+		line-height: 46px;
+		padding: 0 44px 0 12px;
+		font-size: 22px;
+		border-radius: 8px;
+	}
+	#topControls .chosen-container-single .chosen-single span {
+		font-size: 22px;
+		line-height: 46px;
+		margin-right: 0;
+	}
+	#topControls .chosen-container-single .chosen-single .emoji-no-invert {
+		display: inline;
+		margin-right: 0;
+	}
+	#topControls .chosen-container-single .chosen-single div {
+		top: 0;
+		transform: none;
+		width: 44px;
+		height: 100%;
+	}
+	#topControls .chosen-container-single .chosen-single div b {
+		position: relative;
+		background: none !important;
+		background-image: none !important;
+	}
+	#topControls .chosen-container-single .chosen-single div b::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		border-left: 8px solid transparent;
+		border-right: 8px solid transparent;
+		border-top: 10px solid #fff;
+	}
+	#topControls .chosen-container-single .chosen-search {
+		padding: 6px;
+	}
+	#topControls .chosen-container-single .chosen-search input[type="text"] {
+		height: 44px;
+		padding: 8px 44px 8px 12px;
+		font-size: 18px;
+		border-radius: 6px;
+		background-color: #000 !important;
+	}
+	#topControls .chosen-clipboard-btn {
+		width: 24px;
+		height: 24px;
+		right: 30px;
+		font-size: 20px;
+		line-height: 24px;
+	}
+	#topControls .chosen-container .chosen-results {
+		max-height: 50vh;
+		font-size: 20px;
+	}
+	#topControls .chosen-container .chosen-results li {
+		padding: 10px;
+		line-height: 1.4;
+	}
+}
 </style>
 
 <script language="javascript">
@@ -443,6 +548,7 @@ document.onkeypress=backhome
         if (typed.length > 0) {
           document.getElementById('namedisplay2').value = typed;
           document.getElementById('namedisplay').innerHTML = typed;
+          fitDisplayedName();
           localStorage.setItem('hashemSelectedName', typed);
           event.preventDefault();
           event.stopPropagation();
@@ -539,6 +645,7 @@ window.addEventListener('DOMContentLoaded', function() {
 			jQuery(select).trigger('chosen:updated');
 		}
 		updateNoInvertEmojiTargets();
+		fitDisplayedName();
 	}
 });
 
@@ -567,6 +674,7 @@ select.onchange = function() {
 	// Save selection to localStorage
 	localStorage.setItem('hashemSelectedName', select.value);
 	updateNoInvertEmojiTargets();
+	fitDisplayedName();
 }
 
 var fireEnabled = true;
@@ -603,6 +711,59 @@ function clampFontSize(value) {
 	return Math.max(12, Math.min(420, value));
 }
 
+var smallScreenQuery = window.matchMedia ? window.matchMedia('(max-width: 600px), (pointer: coarse)') : null;
+var lastFitWidth = -1;
+
+function getDisplayedNameBounds() {
+	if (!namedisplay) return null;
+	var range = document.createRange();
+	range.selectNodeContents(namedisplay);
+	var rects = range.getClientRects();
+	var left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+	for (var i = 0; i < rects.length; i++) {
+		var r = rects[i];
+		if (r.width <= 0 && r.height <= 0) continue;
+		left = Math.min(left, r.left);
+		top = Math.min(top, r.top);
+		right = Math.max(right, r.right);
+		bottom = Math.max(bottom, r.bottom);
+	}
+	if (!isFinite(left)) return null;
+	return { left: left, top: top, right: right, bottom: bottom, width: right - left, height: bottom - top };
+}
+
+// On small screens, shrink the displayed name if it spills outside the viewport.
+// Only ever shrinks; desktop/large screens keep their current size.
+function fitDisplayedName() {
+	if (!namedisplay || diceScatterMode) return;
+	if (smallScreenQuery && !smallScreenQuery.matches) return;
+	var vw = document.documentElement.clientWidth || window.innerWidth;
+	var vh = document.documentElement.clientHeight || window.innerHeight;
+	if (!vw || !vh) return;
+
+	var inset = 6;
+	var maxX = vw - inset;
+	var maxY = vh - inset;
+
+	for (var attempt = 0; attempt < 12; attempt++) {
+		var bounds = getDisplayedNameBounds();
+		if (!bounds || bounds.width <= 0 || bounds.height <= 0) return;
+		if (bounds.left >= inset - 0.5 && bounds.right <= maxX + 0.5 && bounds.top >= inset - 0.5 && bounds.bottom <= maxY + 0.5) {
+			return;
+		}
+		var overflowX = Math.max(0, inset - bounds.left) + Math.max(0, bounds.right - maxX);
+		var overflowY = Math.max(0, inset - bounds.top) + Math.max(0, bounds.bottom - maxY);
+		var targetWidth = Math.max(1, bounds.width - overflowX);
+		var targetHeight = Math.max(1, bounds.height - overflowY);
+		var scale = Math.min(targetWidth / bounds.width, targetHeight / bounds.height, 1);
+		var currentSize = parseFloat(window.getComputedStyle(namedisplay).fontSize);
+		if (!currentSize || isNaN(currentSize)) return;
+		var nextSize = Math.max(12, Math.floor(currentSize * Math.min(scale, 0.995)));
+		if (nextSize >= currentSize) return;
+		namedisplay.style.fontSize = nextSize + 'px';
+	}
+}
+
 function adjustDisplayFontSize(delta) {
 	var layer = document.getElementById('nameAnimLayer');
 	var updatedAnyScatterLetter = false;
@@ -632,6 +793,7 @@ function adjustDisplayFontSize(delta) {
 		currentSize = parseFloat(window.getComputedStyle(namedisplay).fontSize) || 72;
 	}
 	namedisplay.style.fontSize = clampFontSize(currentSize + delta) + 'px';
+	fitDisplayedName();
 }
 
 function setScatterInteractionEnabled(enabled) {
@@ -747,6 +909,7 @@ function resizeActiveScatterLetterWithWheel(event) {
 			displayFontSize = parseFloat(window.getComputedStyle(namedisplay).fontSize) || 72;
 		}
 		namedisplay.style.fontSize = clampFontSize(displayFontSize + (direction * scatterWheelStepPx)) + 'px';
+		fitDisplayedName();
 		event.preventDefault();
 	}
 }
@@ -820,6 +983,7 @@ function toggleNameDisplayMode() {
 			input.value = restoreText;
 		}
 	}
+	fitDisplayedName();
 }
 
 function shuffleLetters(array) {
@@ -895,6 +1059,7 @@ function randomizeNameDisplay() {
 		if (input) {
 			input.value = scrambledText.trim();
 		}
+		fitDisplayedName();
 		if (layer) {
 			layer.innerHTML = '';
 		}
@@ -1035,6 +1200,7 @@ function restoreDisplayFromScatterIfNeeded() {
 	diceScatterMode = false;
 	layer.innerHTML = '';
 	setScatterInteractionEnabled(false);
+	fitDisplayedName();
 	return true;
 }
 
@@ -1239,6 +1405,7 @@ if (nameOrientationIcon) {
 		restoreDisplayFromScatterIfNeeded();
 		isVerticalLayout = !isVerticalLayout;
 		updateNameOrientation();
+		fitDisplayedName();
 	});
 }
 
@@ -1274,10 +1441,18 @@ if (namedisplay) {
 }
 
 updateNameOrientation();
+fitDisplayedName();
+window.addEventListener('load', fitDisplayedName);
 
 window.addEventListener('resize', function() {
 	if (isVerticalLayout) {
 		updateNameOrientation();
+	}
+	// Ignore height-only changes (e.g. on-screen keyboard) so the name does not shrink unexpectedly.
+	var currentWidth = document.documentElement.clientWidth;
+	if (currentWidth !== lastFitWidth) {
+		lastFitWidth = currentWidth;
+		fitDisplayedName();
 	}
 });
 
@@ -1295,6 +1470,7 @@ activeNameText = input.value;
 currentDisplayMode = 'name';
 previousNameText = '';
 document.getElementById("namedisplay").innerHTML = input.value;
+fitDisplayedName();
 }
 </script>
 </div></td></tr>
