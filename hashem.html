@@ -157,6 +157,9 @@
 .scatter-letter.dragging {
 	cursor: grabbing;
 }
+.scatter-letter.gesturing {
+	transition: none;
+}
 #topControls {
 	position: fixed !important;
 	z-index: 2147483646 !important;
@@ -702,6 +705,8 @@ var activeDragLetter = null;
 var dragPointerId = null;
 var dragOffsetX = 0;
 var dragOffsetY = 0;
+var scatterPointers = {};
+var scatterGesture = null;
 var centerResizePointerId = null;
 var centerResizeActive = false;
 var scatterFontMinPx = 18;
@@ -804,6 +809,8 @@ function setScatterInteractionEnabled(enabled) {
 	layer.style.pointerEvents = enabled ? 'auto' : 'none';
 	layer.style.touchAction = enabled ? 'none' : 'auto';
 	if (!enabled) {
+		endScatterGesture();
+		scatterPointers = {};
 		activeDragLetter = null;
 		dragPointerId = null;
 	}
@@ -819,21 +826,106 @@ function beginScatterDrag(event) {
 	if (!diceScatterMode) return;
 	if (event.button !== 0) return;
 	var target = event.target;
-	if (!target || !target.classList || !target.classList.contains('scatter-letter')) return;
-	activeDragLetter = target;
-	dragPointerId = event.pointerId;
-	var left = parseFloat(target.style.left) || 0;
-	var top = parseFloat(target.style.top) || 0;
-	dragOffsetX = event.clientX - left;
-	dragOffsetY = event.clientY - top;
-	target.classList.add('dragging');
-	if (typeof target.setPointerCapture === 'function') {
-		target.setPointerCapture(event.pointerId);
+	var layer = document.getElementById('nameAnimLayer');
+	if (!layer) return;
+	var letter = target && target.classList && target.classList.contains('scatter-letter') ? target : null;
+	if (!letter && target !== layer) return;
+	scatterPointers[event.pointerId] = { x: event.clientX, y: event.clientY, letter: letter };
+	if (letter) {
+		activeDragLetter = letter;
+		dragPointerId = event.pointerId;
+		var left = parseFloat(letter.style.left) || 0;
+		var top = parseFloat(letter.style.top) || 0;
+		dragOffsetX = event.clientX - left;
+		dragOffsetY = event.clientY - top;
+		letter.classList.add('dragging');
+		if (typeof letter.setPointerCapture === 'function') {
+			letter.setPointerCapture(event.pointerId);
+		}
+	}
+	if (Object.keys(scatterPointers).length >= 2) {
+		startScatterGesture();
 	}
 	event.preventDefault();
 }
 
+// Two-finger pinch scales and two-finger twist rotates the scattered letters.
+// A gesture that starts on a letter acts on that letter only (like the PC
+// wheel / Shift+wheel); one that starts on the background acts on all letters.
+function startScatterGesture() {
+	var ids = Object.keys(scatterPointers);
+	if (ids.length < 2) return;
+	var p1 = scatterPointers[ids[0]];
+	var p2 = scatterPointers[ids[1]];
+	var letters = [];
+	if (p1.letter) {
+		letters = [p1.letter];
+	} else if (p2.letter) {
+		letters = [p2.letter];
+	} else {
+		var layer = document.getElementById('nameAnimLayer');
+		letters = layer ? Array.prototype.slice.call(layer.querySelectorAll('.scatter-letter')) : [];
+	}
+	if (!letters.length) return;
+	if (activeDragLetter) {
+		activeDragLetter.classList.remove('dragging');
+		activeDragLetter = null;
+		dragPointerId = null;
+	}
+	scatterGesture = {
+		ids: [ids[0], ids[1]],
+		letters: letters,
+		startDist: Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
+		startAngle: Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI,
+		base: letters.map(function(letter) {
+			letter.classList.add('gesturing');
+			return {
+				scale: parseFloat(letter.dataset.scale || '1') || 1,
+				rotate: parseFloat(letter.dataset.rotate || '0') || 0
+			};
+		})
+	};
+}
+
+function updateScatterGesture() {
+	if (!scatterGesture) return false;
+	var p1 = scatterPointers[scatterGesture.ids[0]];
+	var p2 = scatterPointers[scatterGesture.ids[1]];
+	if (!p1 || !p2) return false;
+	var dx = p2.x - p1.x;
+	var dy = p2.y - p1.y;
+	var scaleRatio = Math.max(10, Math.hypot(dx, dy)) / scatterGesture.startDist;
+	var angleDelta = (Math.atan2(dy, dx) * 180 / Math.PI) - scatterGesture.startAngle;
+	while (angleDelta > 180) angleDelta -= 360;
+	while (angleDelta < -180) angleDelta += 360;
+	for (var i = 0; i < scatterGesture.letters.length; i++) {
+		var letter = scatterGesture.letters[i];
+		var base = scatterGesture.base[i];
+		letter.dataset.scale = String(Math.max(0.1, Math.min(8, base.scale * scaleRatio)));
+		letter.dataset.rotate = String(base.rotate + angleDelta);
+		letter.style.transform = getScatterTransform(letter);
+	}
+	return true;
+}
+
+function endScatterGesture() {
+	if (!scatterGesture) return;
+	for (var i = 0; i < scatterGesture.letters.length; i++) {
+		scatterGesture.letters[i].classList.remove('gesturing');
+	}
+	scatterGesture = null;
+}
+
 function moveScatterDrag(event) {
+	var record = scatterPointers[event.pointerId];
+	if (record) {
+		record.x = event.clientX;
+		record.y = event.clientY;
+	}
+	if (updateScatterGesture()) {
+		event.preventDefault();
+		return;
+	}
 	if (!activeDragLetter || dragPointerId !== event.pointerId) return;
 	activeDragLetter.style.left = (event.clientX - dragOffsetX) + 'px';
 	activeDragLetter.style.top = (event.clientY - dragOffsetY) + 'px';
@@ -842,6 +934,10 @@ function moveScatterDrag(event) {
 }
 
 function endScatterDrag(event) {
+	delete scatterPointers[event.pointerId];
+	if (scatterGesture && scatterGesture.ids.indexOf(event.pointerId) !== -1) {
+		endScatterGesture();
+	}
 	if (!activeDragLetter || dragPointerId !== event.pointerId) return;
 	activeDragLetter.classList.remove('dragging');
 	if (typeof activeDragLetter.releasePointerCapture === 'function') {
