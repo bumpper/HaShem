@@ -82,7 +82,8 @@ Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-
 - Download or sideload: `https://radius.center/hashem/hashem.apk` — copy it to the phone and tap it, or `adb install hashem.apk`.
 - Package: `center.radius.hashem`; the signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
 - Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`hashem-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `hashem.apk` and copies it into this folder.
-- iOS: `hashem.ipa` is only packaged on a macOS machine with Xcode; it is skipped on Windows until the update is run from a Mac.
+- iOS: `hashem.ipa` is only packaged on a macOS machine with Xcode (`hashem-ios/build-ipa.sh`); it is skipped on Windows until the update is run from a Mac.
+- The `hashem-android/` and `hashem-ios/` source folders (build scripts, signing key, Xcode project) live inside this folder but are listed in `.gitignore`, so they are not committed or installed by the installers.
 
 ## Version history
 
