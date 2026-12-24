@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HaShem Help — How to Use &amp; About the Hebrew Names of God</title>
+<meta name="description" content="How to use the HaShem interactive Hebrew names of God display — choose from 118 divine names, type custom text, toggle the flame animation, scatter, rotate and zoom the letters — plus background on the names.">
+<meta name="keywords" content="HaShem help, Hebrew names of God, 72 names of God, Shem HaMephorash, YHVH, Elohim, Adonai, Kabbalah, sacred names, how to use HaShem">
+<meta name="author" content="Daniel Neiderhiser">
+<meta name="app-version" content="1.7.0">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://radius.center/hashem/help.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radius.Center">
+<meta property="og:title" content="HaShem Help — How to Use &amp; About the Hebrew Names of God">
+<meta property="og:description" content="How to use the HaShem interactive display of sacred Hebrew names, and the background of the names themselves.">
+<meta property="og:url" content="https://radius.center/hashem/help.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://radius.center/hashem/screenshot.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="The Hebrew name YHVH displayed in giant glowing letters on a black background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HaShem Help — How to Use &amp; About the Hebrew Names of God">
+<meta name="twitter:description" content="How to use the HaShem display — 118 sacred names, flame animation, scatter, rotate and zoom.">
+<meta name="twitter:image" content="https://radius.center/hashem/screenshot.png">
+<link rel="alternate" hreflang="en" href="https://radius.center/hashem/help.html">
+<link rel="SHORTCUT ICON" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "HaShem Help — How to Use & About the Hebrew Names of God",
+      "description": "How to use the HaShem interactive display of sacred Hebrew names, and the background of the names.",
+      "url": "https://radius.center/hashem/help.html",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Radius.Center",
+        "url": "https://radius.center/"
+      },
+      "breadcrumb": { "@id": "https://radius.center/hashem/help.html#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://radius.center/hashem/help.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaShem",
+          "item": "https://radius.center/hashem/hashem.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Help & Background",
+          "item": "https://radius.center/hashem/help.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --gold: #f3cf8e;
+    --gold-bright: #ffe8b8;
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --card: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: #f3f3f3;
+    font: 16px/1.6 Verdana, Geneva, Arial, Helvetica, sans-serif;
+    background: radial-gradient(ellipse at 50% 38%, #1c1c1c 0%, #070707 55%, #000000 100%) fixed;
+    -webkit-text-size-adjust: 100%;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 44px 20px 64px;
+  }
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 0 0 22px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 7vw, 52px);
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 26px rgba(255, 255, 255, 0.35);
+  }
+  .tagline {
+    margin: 8px 0 0;
+    color: rgba(245, 245, 245, 0.82);
+    font-size: clamp(15px, 2.4vw, 17px);
+    max-width: 48ch;
+  }
+  .version {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    color: var(--gold-bright);
+    background: rgba(243, 207, 142, 0.14);
+    border: 1px solid rgba(243, 207, 142, 0.45);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0f0f0;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #cfcfcf;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  section {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-top: 20px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  h2 {
+    margin: 0 0 14px;
+    color: var(--gold);
+    font-size: clamp(22px, 3.6vw, 28px);
+    letter-spacing: 0.02em;
+  }
+  h3 {
+    margin: 26px 0 8px;
+    color: var(--gold-bright);
+    font-size: clamp(17px, 2.6vw, 20px);
+  }
+  p { margin: 10px 0; }
+  strong { color: #fff; }
+  .he { font-family: FrankRuehl, Narkisim, David, Aharoni, Verdana, serif; font-weight: bold; color: #fff; }
+  ol.steps {
+    list-style: none;
+    counter-reset: s;
+    margin: 16px 0 4px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  ol.steps li {
+    counter-increment: s;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  ol.steps li::before {
+    content: counter(s);
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #241802;
+    background: linear-gradient(180deg, var(--gold-bright), #d9ad5e);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    margin-top: 2px;
+  }
+  .note {
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(243, 207, 142, 0.12);
+    border: 1px solid rgba(243, 207, 142, 0.4);
+    font-size: 15px;
+    color: #f9f1df;
+  }
+  .note strong { color: var(--gold-bright); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 4px;
+    font-size: 15px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    vertical-align: top;
+  }
+  th {
+    color: var(--gold);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .key {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  ul.plain { margin: 10px 0; padding-left: 22px; }
+  ul.plain li { margin: 6px 0; }
+  ul.plain li::marker { color: var(--gold); }
+  blockquote {
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    color: #fbf7ec;
+  }
+  blockquote p { margin: 0; }
+  .foot {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: rgba(245, 245, 245, 0.62);
+    font-size: 14px;
+  }
+  @media (max-width: 600px) {
+    main { padding: 26px 14px 48px; }
+    section { padding: 18px 16px; border-radius: 14px; }
+    ol.steps li { padding: 10px 12px; gap: 12px; }
+    .hero { align-items: flex-start; }
+    .hero .btn { width: 100%; justify-content: center; }
+    th, td { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <p class="version">Version 1.7.0</p>
+      <h1>HaShem Help</h1>
+      <p class="tagline">How to use the full-screen display of sacred Hebrew names, and a little background on the names themselves.</p>
+    </div>
+    <a class="btn" href="hashem.html">&#8592; Back to HaShem</a>
+  </header>
+
+  <section id="using">
+    <h2>Using the app</h2>
+    <p>HaShem shows one sacred Hebrew name or phrase at a time, in giant letters that fill the screen. A single toolbar sits along the top; everything else on the page is the name itself. Pick a name from the list, or let the app choose one for you, then adjust the size, orientation, animation and theme to suit your meditation, prayer or study.</p>
+    <ol class="steps">
+      <li><div><strong>Choose a name.</strong> Use the dropdown at the top of the screen. It holds <strong>118 Hebrew divine names and phrases</strong>. Type in the dropdown's search field to filter the list — a paste button in the field pastes from your clipboard. The first entry, <em>Random</em>, picks any name for you.</div></li>
+      <li><div><strong>Or type your own text.</strong> While the dropdown search field is open, type any Hebrew (or other) text and press <span class="key">Enter</span>. Whatever you typed becomes the displayed name.</div></li>
+      <li><div><strong>Flame animation.</strong> The flame button in the toolbar turns the flickering fire effect on and off.</div></li>
+      <li><div><strong>Randomize.</strong> The circular-arrows button shows a random name with a quick shuffle animation.</div></li>
+      <li><div><strong>Change the size.</strong> Use the <strong>&minus;</strong> and <strong>+</strong> buttons, drag on the displayed name, or scroll the mouse wheel over it.</div></li>
+      <li><div><strong>Turn it upright.</strong> The vertical-arrows button switches the name between horizontal and vertical (right-to-left writing mode) layout.</div></li>
+      <li><div><strong>Scatter the letters.</strong> The die button explodes the letters apart; press it again and they fly back together. While scattered you can drag any letter to a new place. With the mouse, scroll over a letter to resize it, and hold <span class="key">Shift</span>, <span class="key">Ctrl</span> or <span class="key">Cmd</span> while scrolling to rotate it.</div></li>
+      <li><div><strong>Zoom and spin by touch.</strong> On a touch screen, put two fingers on a scattered letter and pinch to zoom it in or out, or twist to rotate it clockwise or counter-clockwise. Put two fingers on the empty background to pinch or twist <em>all</em> the letters together. One finger drags a letter.</div></li>
+      <li><div><strong>Day or night.</strong> The sun / moon button inverts the colours, switching between the dark night theme and the light day theme — whichever you prefer.</div></li>
+      <li><div><strong>Clear the toolbar.</strong> The ▲ button at the far left collapses the control bar; press it again to bring the toolbar back.</div></li>
+    </ol>
+    <div class="note"><strong>Phones and tablets:</strong> the toolbar buttons are enlarged for easy reading and tapping, and the displayed name automatically shrinks to fit the screen if it would otherwise run off the edge. Your chosen name and theme are remembered for your next visit.</div>
+  </section>
+
+  <section id="toolbar">
+    <h2>The toolbar</h2>
+    <table>
+      <thead><tr><th>Icon</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>▲</td><td>Show or hide the control bar</td></tr>
+        <tr><td>Name list</td><td>Pick one of 118 names — type to search, or type custom text and press Enter</td></tr>
+        <tr><td>Flame</td><td>Toggle the fire animation</td></tr>
+        <tr><td>Circular arrows</td><td>Show a random name</td></tr>
+        <tr><td>Vertical arrows</td><td>Switch between horizontal and vertical text</td></tr>
+        <tr><td>Die</td><td>Scatter the letters, then reassemble them</td></tr>
+        <tr><td>&minus; / +</td><td>Decrease or increase the display size</td></tr>
+        <tr><td>Sun / moon</td><td>Invert the colour theme (day / night)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="about">
+    <h2>About the names</h2>
+    <p><strong>HaShem</strong> (<span class="he">&#x05D4;&#x05E9;&#x05DD;</span>) is Hebrew for <em>The Name</em> — the reverent way of referring to God without pronouncing the personal name itself. Jewish tradition holds the sacred names in the highest regard; they are read, contemplated and studied rather than treated casually.</p>
+    <p>The most celebrated of the names is the four-letter <strong>Tetragrammaton</strong> (<span class="he">&#x05D9;&#x05D4;&#x05D5;&#x05D4;</span>, often written <em>YHVH</em>), revealed to Moses at the burning bush. Scripture also calls God <strong>Elohim</strong> (<span class="he">&#x05D0;&#x05DC;&#x05D4;&#x05D9;&#x05DD;</span>), <strong>Adonai</strong> (<span class="he">&#x05D0&#x05D3;&#x05D5&#x05E0;&#x05D9;</span>), <strong>El Shaddai</strong>, <strong>Ehyeh Asher Ehyeh</strong> — &ldquo;I will be what I will be&rdquo; — and many more.</p>
+    <h3>The 72 names</h3>
+    <p>One well-known section of the list is the <strong>72 names</strong> (<span class="he">&#x05E9;&#x05DD; &#x05D4;&#x05DE;&#x05E4;&#x05D5;&#x05E8;&#x05E9;</span>, <em>Shem HaMephorash</em>). They are derived from three consecutive verses of Exodus (14:19&ndash;21), each of exactly 72 letters, read in three rows. Taken in columns of three, the letters form 72 three-letter Hebrew names. The list in this app pairs each with a short traditional meaning or intention — for example, healing, wisdom, protection, gratitude and peace.</p>
+    <h3>Reading right to left</h3>
+    <p>Hebrew is written and read from right to left. When the display is switched to its vertical orientation, the letters follow that same right-to-left direction, flowing downward. You can also point the display at any custom text you like — a name, a verse, or a phrase for your own practice.</p>
+    <blockquote>
+      <p>These names are displayed here for meditation, prayer, and study. Use them with respect and reverence.</p>
+    </blockquote>
+  </section>
+
+  <section id="running">
+    <h2>Running &amp; installing</h2>
+    <p>HaShem is a plain static web app — HTML, CSS and JavaScript with no build step and no server-side requirements. You can open <strong>hashem.html</strong> directly in any modern browser, or serve the folder from any static web server.</p>
+    <ul class="plain">
+      <li><strong>Live version:</strong> <a href="https://radius.center/hashem/hashem.html">https://radius.center/hashem/hashem.html</a></li>
+      <li><strong>Install on your own server:</strong> run <code>INSTALL.sh</code> (macOS / Linux) or <code>INSTALL.ps1</code> (Windows). The installer checks for Git and a web server, offers to install or upgrade them, then pulls the latest release from GitHub into a <code>hashem</code> folder in your web root.</li>
+      <li><strong>Android:</strong> download <code>hashem.apk</code> from the site folder and install it on a phone. It opens the live site full-screen as a Trusted Web Activity. The APK is rebuilt for every release, matching the version shown at the top of this page.</li>
+      <li><strong>Version:</strong> the <code>VERSION</code> file holds the current version number and is the source of truth for the app, this page, the README and the Android package.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>HaShem &mdash; Version 1.7.0</span>
+    <a class="btn" href="hashem.html">&#8592; Back to HaShem</a>
+  </footer>
+</main>
+</body>
+</html>
